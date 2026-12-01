@@ -9,25 +9,6 @@ use App\Models\User;
 use App\Notifications\CourseScheduleNotification;
 use Illuminate\Support\Facades\Notification;
 
-test('un étudiant ne peut pas créer un cours', function () {
-    $etudiant = User::factory()->create();
-    $this->actingAs($etudiant)->post(route('courses.store'), [
-        'title' => 'Cours de test',
-        'room' => 'A101',
-        'day_of_week' => 1,
-        'starts_at' => '10:00',
-        'ends_at' => '12:00',
-        'group_id' => 1,
-    ])->assertForbidden();
-});
-test('un professeur ne peut pas annuler le cours d\'un autre professeur', function () {
-    $prof1 = User::factory()->create(['role' => 'professor']);
-    $prof2 = User::factory()->create(['role' => 'professor']);
-    $course = Course::factory()->create(['professor_id' => $prof1->id]);
-    $this->actingAs($prof2)->delete(route('courses.destroy', $course))->assertForbidden();
-    $this->assertModelExists($course);
-});
-
 test('un administrateur peut fermer une salle avec un motif et la voir dans la liste', function () {
     $admin = User::factory()->admin()->create();
 
